@@ -114,6 +114,129 @@ u[i] = Integer.parseInt (st.nextToken());
 
 
 
+//
+
+
+import java.io.*;
+import java.util.*;
+public class taskC{
+    static ArrayList<Integer>[]adj;
+    static boolean visited[];
+   static int[]parent;
+   static int[] distance;
+
+
+    public static void bfs(int source ){
+      Queue<Integer>q= new LinkedList<>();
+      visited[source]= true;
+      distance[source]= 0;
+      q.add(source);
+
+
+      while (!q.isEmpty ()){
+        int node = q.poll();
+      
+
+        for (int i=0;i<adj[node].size(); i++){
+            int next= adj[node].get(i);
+            if(!visited[next]){
+               visited[next]= true;
+               parent[next]= node;
+               distance [next] = distance [node ]+1;
+               q.add (next);
+                    
+                }
+            }
+    }
+
+}
+    public static void main (String[]args)throws Exception{
+        BufferedReader br = new BufferedReader ( new InputStreamReader(System.in));
+        PrintWriter pw= new PrintWriter (System.out);
+        StringTokenizer st= new StringTokenizer (br.readLine());
+        int n= Integer.parseInt (st.nextToken());
+
+       int m= Integer.parseInt(st.nextToken());
+
+       int s =Integer.parseInt(st.nextToken());
+
+       int d= Integer.parseInt(st.nextToken());
+
+     
+      adj = new ArrayList[n+1];
+      
+
+        for (int i=1;i<=n;i++){
+            adj[i]= new ArrayList<>();
+        }
+
+        int[] u= new int[m];
+            int[] v= new int[m];
+             st= new StringTokenizer (br.readLine());
+        for (int i=0;i<m;i++){
+u[i] = Integer.parseInt (st.nextToken());
+        }
+       st= new StringTokenizer (br.readLine());
+        for (int i=0;i<m;i++){
+            v[i]= Integer.parseInt(st.nextToken());
+        }
+
+        for(int i=0;i<m;i++){
+            adj[u[i]].add(v[i]);
+            adj[v[i]].add(u[i]);
+       
+            }
+
+for (int i = 1; i <= n ;i++) {
+            Collections.sort(adj[i]);
+        }
+
+        visited = new boolean[n + 1];
+        parent = new int[n + 1];
+        distance = new int[n + 1];
+
+        Arrays.fill(parent, -1);
+        Arrays.fill(distance, -1);
+
+        bfs(s);
+
+        if (!visited[d]) {
+            pw.println(-1);
+        } else {
+            pw.println(distance[d]);
+            ArrayList<Integer> path = new ArrayList<>();
+
+            int current = d;
+
+            while (current != -1) {
+                path.add(current);
+                current = parent[current];
+            }
+
+Collections.reverse(path);
+
+            for (int i = 0; i < path.size(); i++) {
+                pw.print(path.get(i));
+
+         if (i < path.size() - 1) {
+                    pw.print(" ");
+        
+        
+                }
+            }
+
+            pw.println();
+        }
+
+pw.flush();
+    }
+
+}
+
+
+
+
+
 
 
 
