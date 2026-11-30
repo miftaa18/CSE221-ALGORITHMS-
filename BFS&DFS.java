@@ -40,6 +40,125 @@ public class taskA{
     }
     }
 
+import java.io.*;
+import java.util.*;
+public class taskB{
+    static ArrayList<Integer>[]adj;
+    static boolean visited[];
+    static ArrayList<Integer>result;
+
+    public static void dfs(int node){
+        visited[node]= true;
+        result.add(node);
+
+        for (int i=0;i<adj[node].size(); i++){
+            int next= adj[node].get(i);
+            if(!visited[next]){
+                dfs(next);
+                    
+                }
+            }
+        
+    }
+    public static void main (String[]args)throws Exception{
+        BufferedReader br = new BufferedReader ( new InputStreamReader(System.in));
+        PrintWriter pw= new PrintWriter (System.out);
+        StringTokenizer st= new StringTokenizer (br.readLine());
+        int n= Integer.parseInt (st.nextToken());
+
+       int m= Integer.parseInt(st.nextToken());
+     
+      adj = new ArrayList[n+1];
+      
+
+        for (int i=1;i<=n;i++){
+            adj[i]= new ArrayList<>();
+        }
+
+        int[] u= new int[m];
+            int[] v= new int[m];
+             st= new StringTokenizer (br.readLine());
+        for (int i=0;i<m;i++){
+u[i] = Integer.parseInt (st.nextToken());
+        }
+       st= new StringTokenizer (br.readLine());
+        for (int i=0;i<m;i++){
+            v[i]= Integer.parseInt(st.nextToken());
+        }
+
+        for(int i=0;i<m;i++){
+            adj[u[i]].add(v[i]);
+            adj[v[i]].add(u[i]);
+       
+                
+            }
+    visited = new boolean[n + 1];
+     result = new ArrayList<>();
+
+    dfs(1);
+
+        for (int i = 0; i < result.size(); i++) {
+            pw.print(result.get(i));
+
+            if (i < result.size() - 1) {
+                pw.print(" ");
+            }
+            
+        }
+      
+        pw.flush();
+    }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //
 
