@@ -481,52 +481,6 @@ public class task7D {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //E. Parity Edges
 import java.io.*;
 import java.util.*;
@@ -721,25 +675,25 @@ public class task7F {
         first[S] = 0;
         pq.add(new Node(S, 0));
 
-        while (!pq.isEmpty()) {
+    while (!pq.isEmpty()) {
 
-            Node cur = pq.poll();
-            int x = cur.v;
+        Node cur = pq.poll();
+        int x = cur.v;
 
-            if (cur.d > second[x])
-                continue;
+        if (cur.d > second[x])
+            continue;
 
-            for (Edge e : graph[x]) {
+        for (Edge e : graph[x]) {
 
-                int y = e.to;
-                long nd = cur.d + e.w;
+            int y = e.to;
+            long nd = cur.d + e.w;
 
-                if (nd < first[y]) {
+            if (nd < first[y]) {
 
-                    second[y] = first[y];
-                    first[y] = nd;
+                second[y] = first[y];
+                first[y] = nd;
 
-                    pq.add(new Node(y, nd));
+                pq.add(new Node(y, nd));
                 }
 
                 else if (nd > first[y] && nd < second[y]) {
@@ -760,4 +714,98 @@ public class task7F {
     }
 }
 
+
+
+
+//G.Classic Bellman-Ford
+
+import java.io.*;
+import java.util.*;
+
+public class task7G {
+
+    static class Edge {
+        int u;
+        int v;
+        long w;
+
+        Edge(int u, int v, long w) {
+            this.u = u;
+            this.v = v;
+            this.w = w;
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        PrintWriter pw = new PrintWriter(System.out);
+
+        int T = Integer.parseInt(br.readLine());
+
+        while (T-- > 0) {
+
+            StringTokenizer st = new StringTokenizer(br.readLine());
+
+            int N = Integer.parseInt(st.nextToken());
+            int M = Integer.parseInt(st.nextToken());
+
+            ArrayList<Edge> edges = new ArrayList<>();
+
+            // Read all edges
+    for (int i = 0; i < M; i++) {
+
+        st = new StringTokenizer(br.readLine());
+
+        int u = Integer.parseInt(st.nextToken());
+        int v = Integer.parseInt(st.nextToken());
+        long w = Long.parseLong(st.nextToken());
+
+        edges.add(new Edge(u, v, w));
+            }
+
+            // Initialize distances
+long[] dist = new long[N + 1];
+
+for (int i = 1; i <= N; i++) {
+dist[i] = Long.MAX_VALUE;
+}
+
+dist[1] = 0; // starting node
+
+            // Bellman-Ford
+for (int i = 1; i < N; i++) {
+
+    boolean changed = false;
+
+    for (Edge e : edges) {
+
+        int u = e.u;
+        int v = e.v;
+        long w = e.w;
+
+        if (dist[u] != Long.MAX_VALUE) {
+
+            long nd = dist[u] + w;
+
+            if (nd < dist[v]) {
+
+                dist[v] = nd;
+                changed = true;
+                        }
+                    }
+                }
+
+                if (!changed) {
+                    break;
+                }
+            }
+
+            // Print shortest distance to node N
+            pw.println(dist[N]);
+        }
+
+        pw.flush();
+    }
+}
 
